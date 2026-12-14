@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a1025">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rose Planner">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Rose Planner</title>
+<style>
+:root{--wine:#4a1025;--wine2:#641b36;--rose:#f4dce5;--rose2:#fbeef2;--pink:#d98eaa;--ink:#421629;--muted:#8b6573;--white:#fffafd}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#3b0d20,#641b36);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1050px;margin:auto;padding:28px 20px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-family:Georgia,serif;font-weight:600;letter-spacing:.3px;margin:0;font-size:clamp(28px,5vw,42px)}.sub{color:#f2cbd8;margin-top:5px;font-size:13px}
+nav{display:flex;gap:8px;max-width:1050px;margin:0 auto;padding:0 20px 16px;flex-wrap:wrap}
+button,.tab{border:0;border-radius:13px;padding:10px 14px;font-weight:650;cursor:pointer;background:#79304b;color:white}
+.tab.active,button.primary{background:var(--rose);color:var(--ink)}button.ghost{background:#79304b;color:#fff}
+main{max-width:1050px;margin:auto;padding:0 20px 42px}.hero{background:var(--rose);color:var(--ink);border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 12px 35px #22061255}
+.hero small{color:var(--muted)}.hero h2{font:600 27px Georgia,serif;margin:5px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:#fff8fb;border-radius:15px;padding:12px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--rose2);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 8px 25px #22061233}.card h3{font:600 21px Georgia,serif;margin:0 0 13px}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.dayhead select,.field{background:white;border:1px solid #e7c4d1;border-radius:10px;padding:10px;color:var(--ink);font:inherit;max-width:100%}
+.timeline{display:flex;flex-direction:column;gap:8px}.item{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;background:white;border-radius:13px;padding:11px}.time{font-size:12px;color:var(--muted);font-weight:700}.what{font-size:14px;font-weight:650}.desc{font-size:11px;color:var(--muted);margin-top:3px}.item.done .what{text-decoration:line-through;opacity:.55}.item input{accent-color:#9c4265;width:18px;height:18px}
+.pill{display:inline-block;background:#f3d9e3;color:#7a2c4a;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:750}
+.formrow{display:flex;gap:8px;margin-top:12px}.formrow input{min-width:0;flex:1}.field{width:100%;margin:5px 0 10px}.tasklist{display:flex;flex-direction:column;gap:7px}.task{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:10px;font-size:13px}.task input{accent-color:#9c4265}.task button{margin-left:auto;padding:6px 9px;background:#f3d9e3;color:#7a2c4a}
+.note{font-size:12px;color:#8b6573;line-height:1.5}.week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.weekday{background:white;border-radius:13px;padding:10px;font-size:12px}.weekday b{display:block;margin-bottom:6px}.weekday span{color:var(--muted);font-size:11px}
+footer{max-width:1050px;margin:auto;padding:0 20px 28px;color:#e8bdcc;font-size:11px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:75px 1fr auto}.item .what{font-size:13px}}
+</style></head>
+<body>
+<header><div><h1>🌹 Rose Planner</h1><div class="sub">Ton espace d'organisation, tout en douceur.</div></div><span class="pill">BORDEAUX EDITION</span></header>
+<nav><button class="tab active" data-view="day">Ma journée</button><button class="tab" data-view="week">Ma semaine</button><button class="tab" data-view="tasks">Mes tâches</button></nav>
+<main>
+<section class="hero"><small id="todayLabel"></small><h2 id="greeting">Bonjour ! ♡</h2><div>Chaque chose à son rythme.</div>
+<div class="stats"><div class="stat"><b>08:00</b><span>Réveil</span></div><div class="stat"><b>5 jours</b><span>Musculation / semaine</span></div><div class="stat"><b>3–4 h</b><span>CNED / jour</span></div><div class="stat"><b>3 × 45 min</b><span>Révisions / semaine</span></div></div></section>
+<section id="dayView" class="grid">
+<div class="card"><div class="dayhead"><h3>Programme du jour</h3><select id="daySelect" aria-label="Choisir le jour"><option value="1">Lundi</option><option value="2">Mardi</option><option value="3">Mercredi</option><option value="4">Jeudi</option><option value="5">Vendredi</option><option value="6">Samedi</option><option value="0">Dimanche</option></select></div><div class="timeline" id="timeline"></div><p class="note">Les horaires de salle sont indicatifs : 3 h à 3 h 30 trajets compris. Ajuste-les selon ton trajet réel.</p></div>
+<div class="card"><h3>Mes matières du jour</h3><label class="note" for="subjects">Choisis ou écris les matières que tu travailles aujourd'hui.</label><input id="subjects" class="field" placeholder="Ex. Philosophie, Histoire…"><button class="primary" id="saveSubjects">Enregistrer</button><div style="height:18px"></div><h3>Petites tâches</h3><div id="miniTasks" class="tasklist"></div><div class="formrow"><input id="newTask" class="field" placeholder="Ajouter une tâche…" style="margin:0"><button class="primary" id="addTask">+</button></div></div>
+</section>
+<section id="weekView" class="card" hidden><h3>Ma semaine</h3><div class="week" id="weekGrid"></div><p class="note">Le week-end reste libre : aucune tâche scolaire ou séance de sport planifiée.</p></section>
+<section id="tasksView" class="card" hidden><h3>Mes tâches personnelles</h3><p class="note">Ajoute ici les choses à ne pas oublier. Elles sont enregistrées sur cet appareil.</p><div id="allTasks" class="tasklist"></div><div class="formrow"><input id="newTask2" class="field" placeholder="Nouvelle tâche…" style="margin:0"><button class="primary" id="addTask2">Ajouter</button></div><p class="note" id="storageNote"></p></section>
+</main><footer>Rose Planner · Version gratuite enregistrée localement dans ce navigateur. Les données ne se synchronisent pas automatiquement entre iPhone et ordinateur.</footer>
+<script>
+const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const base=[
+['08:00','Réveil, petit-déjeuner et préparation','1 h 30 pour te préparer'],
+['09:30–13:00','Musculation + trajets','3 h à 3 h 30 au total'],
+['13:00–14:00','Déjeuner et pause',''],
+['14:00–15:30','CNED · Bloc 1','Matière au choix'],
+['15:30–15:45','Pause',''],
+['15:45–17:00','CNED · Bloc 2','Matière au choix'],
+['17:00–17:45','Temps libre / révisions','Révisions mardi, jeudi et vendredi'],
+['17:45–18:00','Transition',''],
+['18:00–22:00','Appel avec Tom',''],
+['22:00–00:30','Séries, jeux vidéo et coucher','Selon tes envies']
+];
+const revisionDays=[2,4,5];
+let selected=1, data=JSON.parse(localStorage.getItem('rosePlannerData')||'{"tasks":[],"subjects":{},"checks":{}}');
+function save(){localStorage.setItem('rosePlannerData',JSON.stringify(data));}
+function makeSchedule(d){if(d===0||d===6)return [['Week-end','Journée entièrement libre','Aucune activité planifiée']];return base.map((x,i)=>{let a=[...x];if(i===6&&revisionDays.includes(d)){a[1]='Révisions · 45 min';a[2]='Matière de ton choix';}return a;});}
+function renderDay(){selected=Number(document.getElementById('daySelect').value);let arr=makeSchedule(selected);document.getElementById('timeline').innerHTML=arr.map((x,i)=>{let id=selected+'-'+i;let done=!!data.checks[id];return `<div class="item ${done?'done':''}"><span class="time">${x[0]}</span><div><div class="what">${x[1]}</div><div class="desc">${x[2]||''}</div></div><input type="checkbox" aria-label="Marquer terminé" data-check="${id}" ${done?'checked':''}></div>`}).join('');document.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{data.checks[el.dataset.check]=el.checked;save();renderDay()}));document.getElementById('subjects').value=data.subjects[selected]||'';renderMini();}
+function renderMini(){document.getElementById('miniTasks').innerHTML=data.tasks.filter(t=>t.day===selected).map(t=>`<div class="task"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span><button data-del="${t.id}">×</button></div>`).join('')||'<p class="note">Aucune petite tâche pour le moment.</p>';document.querySelectorAll('[data-task]').forEach(e=>e.onchange=()=>{let t=data.tasks.find(x=>x.id==e.dataset.task);t.done=e.checked;save();renderMini()});document.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!=e.dataset.del);save();renderMini();renderAll()});}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addTask(input){let v=input.value.trim();if(!v)return;data.tasks.push({id:Date.now(),text:v,day:selected,done:false});input.value='';save();renderMini();renderAll();}
+function renderWeek(){document.getElementById('weekGrid').innerHTML=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'].map((d,i)=>`<div class="weekday"><b>${d}</b><span>09:30 · Musculation</span><br><span>14:00 · CNED</span><br>${revisionDays.includes(i+1)?'<span>17:00 · Révisions</span>':''}</div>`).join('')+'<div class="weekday"><b>Samedi</b><span>Libre ♡</span></div><div class="weekday"><b>Dimanche</b><span>Libre ♡</span></div>';}
+function renderAll(){document.getElementById('allTasks').innerHTML=data.tasks.map(t=>`<div class="task"><input type="checkbox" data-all="${t.id}" ${t.done?'checked':''}><span>${escapeHtml(t.text)} <small style="color:#8b6573">(${days[t.day]})</small></span><button data-remove="${t.id}">Supprimer</button></div>`).join('')||'<p class="note">Aucune tâche enregistrée.</p>';document.querySelectorAll('[data-all]').forEach(e=>e.onchange=()=>{let t=data.tasks.find(x=>x.id==e.dataset.all);t.done=e.checked;save();renderAll()});document.querySelectorAll('[data-remove]').forEach(e=>e.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!=e.dataset.remove);save();renderAll();renderMini()});}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['day','week','tasks'].forEach(v=>document.getElementById(v+'View').hidden=v!==b.dataset.view);});
+document.getElementById('daySelect').onchange=renderDay;
+document.getElementById('saveSubjects').onclick=()=>{data.subjects[selected]=document.getElementById('subjects').value;save();alert('Matières enregistrées ♡')};
+document.getElementById('addTask').onclick=()=>addTask(document.getElementById('newTask'));
+document.getElementById('addTask2').onclick=()=>addTask(document.getElementById('newTask2'));
+document.getElementById('newTask').onkeydown=e=>{if(e.key==='Enter')addTask(e.target)};
+document.getElementById('newTask2').onkeydown=e=>{if(e.key==='Enter')addTask(e.target)};
+let now=new Date();document.getElementById('todayLabel').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});document.getElementById('daySelect').value=String(now.getDay());selected=now.getDay();renderDay();renderWeek();renderAll();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script></body></html>
