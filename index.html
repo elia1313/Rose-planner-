@@ -1,3 +1,5 @@
+
+
 <!doctype html>
 
 <html lang="fr">
@@ -24,35 +26,155 @@
 
 <style>
 
-:root{--wine:#4a1025;--wine2:#641b36;--rose:#f4dce5;--rose2:#fbeef2;--pink:#d98eaa;--ink:#421629;--muted:#8b6573;--white:#fffafd}
+:root{
+
+--wine:#4a1025;
+
+--wine2:#641b36;
+
+--rose:#f4dce5;
+
+--rose2:#fbeef2;
+
+--pink:#d98eaa;
+
+--ink:#421629;
+
+--muted:#8b6573;
+
+--white:#fffafd
+
+}
 
 *{box-sizing:border-box}
 
-body{margin:0;background:linear-gradient(145deg,#3b0d20,#641b36);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
 
-header{max-width:1050px;margin:auto;padding:28px 20px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body{
 
-h1{font-family:Georgia,serif;font-weight:600;letter-spacing:.3px;margin:0;font-size:clamp(28px,5vw,42px)}
+margin:0;
+
+background:linear-gradient(145deg,#3b0d20,#641b36);
+
+color:var(--white);
+
+font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+
+min-height:100vh
+
+}
+
+header{
+
+max-width:1050px;
+
+margin:auto;
+
+padding:28px 20px 14px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:12px
+
+}
+
+h1{
+
+font-family:Georgia,serif;
+
+font-weight:600;
+
+letter-spacing:.3px;
+
+margin:0;
+
+font-size:clamp(28px,5vw,42px)
+
+}
 
 .sub{color:#f2cbd8;margin-top:5px;font-size:13px}
 
-nav{display:flex;gap:8px;max-width:1050px;margin:0 auto;padding:0 20px 16px;flex-wrap:wrap}
+nav{
 
-button,.tab{border:0;border-radius:13px;padding:10px 14px;font-weight:650;cursor:pointer;background:#79304b;color:white}
+display:flex;
 
-.tab.active,button.primary{background:var(--rose);color:var(--ink)}
+gap:8px;
+
+max-width:1050px;
+
+margin:0 auto;
+
+padding:0 20px 16px;
+
+flex-wrap:wrap
+
+}
+
+button,.tab{
+
+border:0;
+
+border-radius:13px;
+
+padding:10px 14px;
+
+font-weight:650;
+
+cursor:pointer;
+
+background:#79304b;
+
+color:white
+
+}
+
+.tab.active,button.primary{
+
+background:var(--rose);
+
+color:var(--ink)
+
+}
 
 button.ghost{background:#79304b;color:#fff}
 
 main{max-width:1050px;margin:auto;padding:0 20px 42px}
 
-.hero{background:var(--rose);color:var(--ink);border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 12px 35px #22061255}
+.hero{
+
+background:var(--rose);
+
+color:var(--ink);
+
+border-radius:24px;
+
+padding:22px;
+
+margin-bottom:16px;
+
+box-shadow:0 12px 35px #22061255
+
+}
 
 .hero small{color:var(--muted)}
 
 .hero h2{font:600 27px Georgia,serif;margin:5px 0}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:10px;
+
+margin-top:18px
+
+}
 
 .stat{background:#fff8fb;border-radius:15px;padding:12px}
 
@@ -60,19 +182,83 @@ main{max-width:1050px;margin:auto;padding:0 20px 42px}
 
 .stat span{font-size:11px;color:var(--muted)}
 
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.grid{
 
-.card{background:var(--rose2);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 8px 25px #22061233}
+display:grid;
+
+grid-template-columns:1.2fr .8fr;
+
+gap:16px
+
+}
+
+.card{
+
+background:var(--rose2);
+
+color:var(--ink);
+
+border-radius:22px;
+
+padding:18px;
+
+box-shadow:0 8px 25px #22061233
+
+}
 
 .card h3{font:600 21px Georgia,serif;margin:0 0 13px}
 
-.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dayhead{
 
-.dayhead select,.field{background:white;border:1px solid #e7c4d1;border-radius:10px;padding:10px;color:var(--ink);font:inherit;max-width:100%}
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+gap:8px;
+
+margin-bottom:12px
+
+}
+
+.dayhead select,.field{
+
+background:white;
+
+border:1px solid #e7c4d1;
+
+border-radius:10px;
+
+padding:10px;
+
+color:var(--ink);
+
+font:inherit;
+
+max-width:100%
+
+}
 
 .timeline{display:flex;flex-direction:column;gap:8px}
 
-.item{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;background:white;border-radius:13px;padding:11px}
+.item{
+
+display:grid;
+
+grid-template-columns:92px 1fr auto;
+
+align-items:center;
+
+gap:10px;
+
+background:white;
+
+border-radius:13px;
+
+padding:11px
+
+}
 
 .time{font-size:12px;color:var(--muted);font-weight:700}
 
@@ -84,7 +270,23 @@ main{max-width:1050px;margin:auto;padding:0 20px 42px}
 
 .item input{accent-color:#9c4265;width:18px;height:18px}
 
-.pill{display:inline-block;background:#f3d9e3;color:#7a2c4a;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:750}
+.pill{
+
+display:inline-block;
+
+background:#f3d9e3;
+
+color:#7a2c4a;
+
+padding:5px 8px;
+
+border-radius:99px;
+
+font-size:10px;
+
+font-weight:750
+
+}
 
 .formrow{display:flex;gap:8px;margin-top:12px}
 
@@ -94,27 +296,153 @@ main{max-width:1050px;margin:auto;padding:0 20px 42px}
 
 .tasklist{display:flex;flex-direction:column;gap:7px}
 
-.task{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:10px;font-size:13px}
+.task{
+
+display:flex;
+
+align-items:center;
+
+gap:9px;
+
+background:#fff;
+
+border-radius:12px;
+
+padding:10px;
+
+font-size:13px
+
+}
 
 .task input{accent-color:#9c4265}
 
-.task input:checked + span{text-decoration:line-through;opacity:.5}
+.task input:checked + span{
 
-.task button{margin-left:auto;padding:6px 9px;background:#f3d9e3;color:#7a2c4a}
+text-decoration:line-through;
+
+opacity:.5
+
+}
+
+.task button{
+
+margin-left:auto;
+
+padding:6px 9px;
+
+background:#f3d9e3;
+
+color:#7a2c4a
+
+}
 
 .note{font-size:12px;color:#8b6573;line-height:1.5}
 
 .week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 
-.weekday{background:white;border-radius:13px;padding:10px;font-size:12px}
+.weekday{
+
+background:white;
+
+border-radius:13px;
+
+padding:10px;
+
+font-size:12px
+
+}
 
 .weekday b{display:block;margin-bottom:6px}
 
 .weekday span{color:var(--muted);font-size:11px}
 
-footer{max-width:1050px;margin:auto;padding:0 20px 28px;color:#e8bdcc;font-size:11px}
+/* Barre de progression */
 
-@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:75px 1fr auto}.item .what{font-size:13px}}
+.progress-wrap{
+
+background:#fff;
+
+border-radius:13px;
+
+padding:12px;
+
+margin:12px 0;
+
+color:var(--ink)
+
+}
+
+.progress-head{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+gap:8px;
+
+font-size:12px;
+
+font-weight:700;
+
+margin-bottom:9px
+
+}
+
+.progress-track{
+
+height:9px;
+
+background:#f3d9e3;
+
+border-radius:99px;
+
+overflow:hidden
+
+}
+
+.progress-fill{
+
+height:100%;
+
+width:0%;
+
+background:linear-gradient(90deg,#9c4265,#d98eaa);
+
+border-radius:99px;
+
+transition:width .25s ease
+
+}
+
+footer{
+
+max-width:1050px;
+
+margin:auto;
+
+padding:0 20px 28px;
+
+color:#e8bdcc;
+
+font-size:11px
+
+}
+
+@media(max-width:700px){
+
+.grid{grid-template-columns:1fr}
+
+.stats{grid-template-columns:repeat(2,1fr)}
+
+.week{grid-template-columns:repeat(2,1fr)}
+
+.item{grid-template-columns:75px 1fr auto}
+
+.item .what{font-size:13px}
+
+}
 
 </style>
 
@@ -195,6 +523,24 @@ footer{max-width:1050px;margin:auto;padding:0 20px 28px;color:#e8bdcc;font-size:
 <option value="0">Dimanche</option>
 
 </select>
+
+</div>
+
+<div class="progress-wrap">
+
+<div class="progress-head">
+
+<span>Progression de ta journée</span>
+
+<strong id="progressText">0 / 10 terminés</strong>
+
+</div>
+
+<div class="progress-track">
+
+<div id="progressBar" class="progress-fill"></div>
+
+</div>
 
 </div>
 
@@ -298,7 +644,23 @@ const revisionDays=[2,4,5];
 
 let selected=1;
 
-let data=JSON.parse(localStorage.getItem('rosePlannerData')||'{"tasks":[],"subjects":{},"checks":{}}');
+let data;
+
+try{
+
+data=JSON.parse(localStorage.getItem('rosePlannerData')||'{"tasks":[],"subjects":{},"checks":{}}');
+
+if(!Array.isArray(data.tasks))data.tasks=[];
+
+if(!data.subjects)data.subjects={};
+
+if(!data.checks)data.checks={};
+
+}catch(e){
+
+data={tasks:[],subjects:{},checks:{}};
+
+}
 
 function save(){
 
@@ -308,7 +670,11 @@ localStorage.setItem('rosePlannerData',JSON.stringify(data));
 
 function makeSchedule(d){
 
-if(d===0||d===6)return [['Week-end','Journée entièrement libre','Aucune activité planifiée']];
+if(d===0||d===6){
+
+return [['Week-end','Journée entièrement libre','Aucune activité planifiée']];
+
+}
 
 return base.map((x,i)=>{
 
@@ -328,13 +694,29 @@ return a;
 
 }
 
+function updateProgress(total){
+
+let completed=0;
+
+for(let i=0;i<total;i++){
+
+if(data.checks[selected+'-'+i])completed++;
+
+}
+
+let percent=total?Math.round(completed/total*100):0;
+
+document.getElementById('progressText').textContent=completed+' / '+total+' terminés';
+
+document.getElementById('progressBar').style.width=percent+'%';
+
+}
+
 function renderDay(){
 
 selected=Number(document.getElementById('daySelect').value);
 
 let arr=makeSchedule(selected);
-
-/* Affiche les matières enregistrées dans les deux blocs CNED */
 
 const savedSubjects=data.subjects[selected]||'';
 
@@ -390,6 +772,8 @@ renderDay();
 
 });
 
+updateProgress(arr.length);
+
 document.getElementById('subjects').value=data.subjects[selected]||'';
 
 renderMini();
@@ -418,11 +802,17 @@ e.onchange=()=>{
 
 let t=data.tasks.find(x=>x.id==e.dataset.task);
 
+if(t){
+
 t.done=e.checked;
 
 save();
 
 renderMini();
+
+renderAll();
+
+}
 
 };
 
@@ -450,7 +840,15 @@ function escapeHtml(s){
 
 return String(s).replace(/[&<>"']/g,c=>({
 
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+'&':'&amp;',
+
+'<':'&lt;',
+
+'>':'&gt;',
+
+'"':'&quot;',
+
+"'":'&#39;'
 
 }[c]));
 
@@ -462,7 +860,17 @@ let v=input.value.trim();
 
 if(!v)return;
 
-data.tasks.push({id:Date.now(),text:v,day:selected,done:false});
+data.tasks.push({
+
+id:Date.now(),
+
+text:v,
+
+day:selected,
+
+done:false
+
+});
 
 input.value='';
 
@@ -480,7 +888,9 @@ document.getElementById('weekGrid').innerHTML=
 
 ['Lundi','Mardi','Mercredi','Jeudi','Vendredi'].map((d,i)=>
 
-`<div class="weekday"><b>${d}</b>
+`<div class="weekday">
+
+<b>${d}</b>
 
 <span>09:30 · Musculation</span><br>
 
@@ -520,11 +930,17 @@ e.onchange=()=>{
 
 let t=data.tasks.find(x=>x.id==e.dataset.all);
 
+if(t){
+
 t.done=e.checked;
 
 save();
 
 renderAll();
+
+renderMini();
+
+}
 
 };
 
@@ -548,19 +964,29 @@ renderMini();
 
 }
 
-document.querySelectorAll('.tab').forEach(b=>{
+function showView(view){
 
-b.onclick=()=>{
+document.getElementById('dayView').hidden=view!=='day';
 
-document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+document.getElementById('weekView').hidden=view!=='week';
 
-['day','week','tasks'].forEach(v=>{
+document.getElementById('tasksView').hidden=view!=='tasks';
 
-document.getElementById(v+'View').hidden=v!==b.dataset.view;
+document.querySelectorAll('.tab').forEach(button=>{
+
+button.classList.toggle('active',button.dataset.view===view);
 
 });
 
-};
+}
+
+document.querySelectorAll('.tab').forEach(button=>{
+
+button.addEventListener('click',()=>{
+
+showView(button.dataset.view);
+
+});
 
 });
 
@@ -568,7 +994,7 @@ document.getElementById('daySelect').onchange=renderDay;
 
 document.getElementById('saveSubjects').onclick=()=>{
 
-data.subjects[selected]=document.getElementById('subjects').value;
+data.subjects[selected]=document.getElementById('subjects').value.trim();
 
 save();
 
@@ -578,9 +1004,17 @@ alert('Matières enregistrées ♡');
 
 };
 
-document.getElementById('addTask').onclick=()=>addTask(document.getElementById('newTask'));
+document.getElementById('addTask').onclick=()=>{
 
-document.getElementById('addTask2').onclick=()=>addTask(document.getElementById('newTask2'));
+addTask(document.getElementById('newTask'));
+
+};
+
+document.getElementById('addTask2').onclick=()=>{
+
+addTask(document.getElementById('newTask2'));
+
+};
 
 document.getElementById('newTask').onkeydown=e=>{
 
@@ -596,7 +1030,17 @@ if(e.key==='Enter')addTask(e.target);
 
 let now=new Date();
 
-document.getElementById('todayLabel').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('todayLabel').textContent=
+
+now.toLocaleDateString('fr-FR',{
+
+weekday:'long',
+
+day:'numeric',
+
+month:'long'
+
+});
 
 document.getElementById('daySelect').value=String(now.getDay());
 
@@ -607,6 +1051,8 @@ renderDay();
 renderWeek();
 
 renderAll();
+
+showView('day');
 
 if('serviceWorker' in navigator){
 
