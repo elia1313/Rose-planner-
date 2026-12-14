@@ -1,1071 +1,636 @@
 
-
 <!doctype html>
-
 <html lang="fr">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <meta name="theme-color" content="#4a1025">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
-
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
 <meta name="apple-mobile-web-app-title" content="Rose Planner">
-
 <link rel="manifest" href="./manifest.webmanifest">
-
 <link rel="apple-touch-icon" href="./icon.svg">
-
 <title>Rose Planner</title>
 
 <style>
-
 :root{
-
---wine:#4a1025;
-
---wine2:#641b36;
-
---rose:#f4dce5;
-
---rose2:#fbeef2;
-
---pink:#d98eaa;
-
---ink:#421629;
-
---muted:#8b6573;
-
---white:#fffafd
-
+--wine:#4a1025;--wine2:#641b36;--rose:#f4dce5;
+--rose2:#fbeef2;--pink:#d98eaa;--ink:#421629;
+--muted:#8b6573;--white:#fffafd
 }
-
 *{box-sizing:border-box}
-
 [hidden]{display:none!important}
-
 body{
-
-margin:0;
-
-background:linear-gradient(145deg,#3b0d20,#641b36);
-
+margin:0;background:linear-gradient(145deg,#3b0d20,#641b36);
 color:var(--white);
-
 font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
-
 min-height:100vh
-
 }
-
 header{
-
-max-width:1050px;
-
-margin:auto;
-
-padding:28px 20px 14px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:space-between;
-
-gap:12px
-
+max-width:1100px;margin:auto;padding:26px 20px 14px;
+display:flex;align-items:center;justify-content:space-between;gap:12px
 }
-
-h1{
-
-font-family:Georgia,serif;
-
-font-weight:600;
-
-letter-spacing:.3px;
-
-margin:0;
-
-font-size:clamp(28px,5vw,42px)
-
-}
-
+h1{font-family:Georgia,serif;font-weight:600;margin:0;font-size:clamp(28px,5vw,42px)}
 .sub{color:#f2cbd8;margin-top:5px;font-size:13px}
-
 nav{
-
-display:flex;
-
-gap:8px;
-
-max-width:1050px;
-
-margin:0 auto;
-
-padding:0 20px 16px;
-
-flex-wrap:wrap
-
+display:flex;gap:8px;max-width:1100px;margin:auto;
+padding:0 20px 16px;flex-wrap:wrap
 }
-
 button,.tab{
-
-border:0;
-
-border-radius:13px;
-
-padding:10px 14px;
-
-font-weight:650;
-
-cursor:pointer;
-
-background:#79304b;
-
-color:white
-
+border:0;border-radius:13px;padding:10px 14px;
+font-weight:650;cursor:pointer;background:#79304b;color:white;
+font:inherit
 }
-
-.tab.active,button.primary{
-
-background:var(--rose);
-
-color:var(--ink)
-
-}
-
-button.ghost{background:#79304b;color:#fff}
-
-main{max-width:1050px;margin:auto;padding:0 20px 42px}
-
+.tab{font-size:13px}
+.tab.active,button.primary{background:var(--rose);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1100px;margin:auto;padding:0 20px 42px}
 .hero{
-
-background:var(--rose);
-
-color:var(--ink);
-
-border-radius:24px;
-
-padding:22px;
-
-margin-bottom:16px;
-
-box-shadow:0 12px 35px #22061255
-
+background:var(--rose);color:var(--ink);border-radius:24px;
+padding:22px;margin-bottom:16px;box-shadow:0 12px 35px #22061255
 }
-
 .hero small{color:var(--muted)}
-
 .hero h2{font:600 27px Georgia,serif;margin:5px 0}
-
-.stats{
-
-display:grid;
-
-grid-template-columns:repeat(4,1fr);
-
-gap:10px;
-
-margin-top:18px
-
-}
-
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
 .stat{background:#fff8fb;border-radius:15px;padding:12px}
-
 .stat b{display:block;font-size:19px}
-
 .stat span{font-size:11px;color:var(--muted)}
-
-.grid{
-
-display:grid;
-
-grid-template-columns:1.2fr .8fr;
-
-gap:16px
-
-}
-
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
 .card{
-
-background:var(--rose2);
-
-color:var(--ink);
-
-border-radius:22px;
-
-padding:18px;
-
-box-shadow:0 8px 25px #22061233
-
+background:var(--rose2);color:var(--ink);border-radius:22px;
+padding:18px;box-shadow:0 8px 25px #22061233;margin-bottom:16px
 }
-
 .card h3{font:600 21px Georgia,serif;margin:0 0 13px}
-
-.dayhead{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:8px;
-
-margin-bottom:12px
-
+.card h4{margin:16px 0 8px}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dayhead select,.field,.datefield{
+background:white;border:1px solid #e7c4d1;border-radius:10px;
+padding:10px;color:var(--ink);font:inherit;max-width:100%
 }
-
-.dayhead select,.field{
-
-background:white;
-
-border:1px solid #e7c4d1;
-
-border-radius:10px;
-
-padding:10px;
-
-color:var(--ink);
-
-font:inherit;
-
-max-width:100%
-
-}
-
+.field,.datefield{width:100%;margin:5px 0 10px}
 .timeline{display:flex;flex-direction:column;gap:8px}
-
 .item{
-
-display:grid;
-
-grid-template-columns:92px 1fr auto;
-
-align-items:center;
-
-gap:10px;
-
-background:white;
-
-border-radius:13px;
-
-padding:11px
-
+display:grid;grid-template-columns:92px 1fr auto;
+align-items:center;gap:10px;background:white;border-radius:13px;padding:11px
 }
-
 .time{font-size:12px;color:var(--muted);font-weight:700}
-
 .what{font-size:14px;font-weight:650}
-
 .desc{font-size:11px;color:var(--muted);margin-top:3px}
-
 .item.done .what{text-decoration:line-through;opacity:.55}
-
-.item input{accent-color:#9c4265;width:18px;height:18px}
-
+.item input,.task input,.homework input{accent-color:#9c4265;width:18px;height:18px}
 .pill{
-
-display:inline-block;
-
-background:#f3d9e3;
-
-color:#7a2c4a;
-
-padding:5px 8px;
-
-border-radius:99px;
-
-font-size:10px;
-
-font-weight:750
-
+display:inline-block;background:#f3d9e3;color:#7a2c4a;
+padding:5px 8px;border-radius:99px;font-size:10px;font-weight:750
 }
-
 .formrow{display:flex;gap:8px;margin-top:12px}
-
 .formrow input{min-width:0;flex:1}
-
-.field{width:100%;margin:5px 0 10px}
-
-.tasklist{display:flex;flex-direction:column;gap:7px}
-
-.task{
-
-display:flex;
-
-align-items:center;
-
-gap:9px;
-
-background:#fff;
-
-border-radius:12px;
-
-padding:10px;
-
-font-size:13px
-
+.tasklist,.homework-list{display:flex;flex-direction:column;gap:7px}
+.task,.homework{
+display:flex;align-items:center;gap:9px;
+background:#fff;border-radius:12px;padding:10px;font-size:13px
 }
-
-.task input{accent-color:#9c4265}
-
-.task input:checked + span{
-
-text-decoration:line-through;
-
-opacity:.5
-
+.task input:checked+span,.homework input:checked+span{
+text-decoration:line-through;opacity:.5
 }
-
-.task button{
-
-margin-left:auto;
-
-padding:6px 9px;
-
-background:#f3d9e3;
-
-color:#7a2c4a
-
+.task button,.homework button{
+margin-left:auto;padding:6px 9px;background:#f3d9e3;color:#7a2c4a
 }
-
-.note{font-size:12px;color:#8b6573;line-height:1.5}
-
+.note{font-size:12px;color:var(--muted);line-height:1.5}
 .week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-
-.weekday{
-
-background:white;
-
-border-radius:13px;
-
-padding:10px;
-
-font-size:12px
-
-}
-
+.weekday{background:white;border-radius:13px;padding:10px;font-size:12px}
 .weekday b{display:block;margin-bottom:6px}
-
 .weekday span{color:var(--muted);font-size:11px}
-
-/* Barre de progression */
-
-.progress-wrap{
-
-background:#fff;
-
-border-radius:13px;
-
-padding:12px;
-
-margin:12px 0;
-
-color:var(--ink)
-
+.progress-wrap{background:white;border-radius:13px;padding:12px;margin:12px 0;color:var(--ink)}
+.progress-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;margin-bottom:9px}
+.progress-track{height:9px;background:#f3d9e3;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#9c4265,#d98eaa);border-radius:99px;transition:width .25s}
+.timer-display{
+font:600 54px Georgia,serif;text-align:center;
+padding:20px;color:var(--wine)
 }
-
-.progress-head{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:8px;
-
-font-size:12px;
-
-font-weight:700;
-
-margin-bottom:9px
-
-}
-
-.progress-track{
-
-height:9px;
-
-background:#f3d9e3;
-
-border-radius:99px;
-
-overflow:hidden
-
-}
-
-.progress-fill{
-
-height:100%;
-
-width:0%;
-
-background:linear-gradient(90deg,#9c4265,#d98eaa);
-
-border-radius:99px;
-
-transition:width .25s ease
-
-}
-
-footer{
-
-max-width:1050px;
-
-margin:auto;
-
-padding:0 20px 28px;
-
-color:#e8bdcc;
-
-font-size:11px
-
-}
-
+.timer-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.timer-buttons button{min-width:95px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-box{background:white;border-radius:15px;padding:16px}
+.stat-box b{display:block;font-size:25px;color:var(--wine)}
+.stat-box span{font-size:12px;color:var(--muted)}
+textarea.field{min-height:180px;resize:vertical}
+footer{max-width:1100px;margin:auto;padding:0 20px 28px;color:#e8bdcc;font-size:11px}
 @media(max-width:700px){
-
 .grid{grid-template-columns:1fr}
-
 .stats{grid-template-columns:repeat(2,1fr)}
-
 .week{grid-template-columns:repeat(2,1fr)}
-
 .item{grid-template-columns:75px 1fr auto}
-
 .item .what{font-size:13px}
-
+.stat-grid{grid-template-columns:repeat(2,1fr)}
 }
-
 </style>
-
 </head>
 
 <body>
-
 <header>
-
 <div>
-
 <h1>🌹 Rose Planner</h1>
-
 <div class="sub">Ton espace d'organisation, tout en douceur.</div>
-
 </div>
-
 <span class="pill">BORDEAUX EDITION</span>
-
 </header>
 
 <nav>
-
 <button class="tab active" data-view="day">Ma journée</button>
-
 <button class="tab" data-view="week">Ma semaine</button>
-
 <button class="tab" data-view="tasks">Mes tâches</button>
-
+<button class="tab" data-view="calendar">Calendrier</button>
+<button class="tab" data-view="homework">Devoirs CNED</button>
+<button class="tab" data-view="timer">Minuteur</button>
+<button class="tab" data-view="stats">Statistiques</button>
+<button class="tab" data-view="notes">Bloc-notes</button>
+<button class="tab" data-view="backup">Sauvegarde</button>
 </nav>
 
 <main>
-
 <section class="hero">
-
 <small id="todayLabel"></small>
-
 <h2 id="greeting">Bonjour ! ♡</h2>
-
 <div>Chaque chose à son rythme.</div>
-
 <div class="stats">
-
 <div class="stat"><b>08:00</b><span>Réveil</span></div>
-
 <div class="stat"><b>5 jours</b><span>Musculation / semaine</span></div>
-
 <div class="stat"><b>3–4 h</b><span>CNED / jour</span></div>
-
 <div class="stat"><b>3 × 45 min</b><span>Révisions / semaine</span></div>
-
 </div>
-
 </section>
 
 <section id="dayView" class="grid">
-
 <div class="card">
-
 <div class="dayhead">
-
 <h3>Programme du jour</h3>
-
 <select id="daySelect" aria-label="Choisir le jour">
-
 <option value="1">Lundi</option>
-
 <option value="2">Mardi</option>
-
 <option value="3">Mercredi</option>
-
 <option value="4">Jeudi</option>
-
 <option value="5">Vendredi</option>
-
 <option value="6">Samedi</option>
-
 <option value="0">Dimanche</option>
-
 </select>
-
 </div>
-
 <div class="progress-wrap">
-
 <div class="progress-head">
-
 <span>Progression de ta journée</span>
-
 <strong id="progressText">0 / 10 terminés</strong>
-
 </div>
-
-<div class="progress-track">
-
-<div id="progressBar" class="progress-fill"></div>
-
+<div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
 </div>
-
-</div>
-
 <div class="timeline" id="timeline"></div>
-
-<p class="note">Les horaires de salle sont indicatifs : 3 h à 3 h 30 trajets compris. Ajuste-les selon ton trajet réel.</p>
-
+<p class="note">Les horaires de salle sont indicatifs : 3 h à 3 h 30 trajets compris.</p>
 </div>
 
 <div class="card">
-
 <h3>Mes matières du jour</h3>
-
-<label class="note" for="subjects">Choisis ou écris les matières que tu travailles aujourd'hui.</label>
-
+<label class="note" for="subjects">Écris les matières que tu travailles aujourd'hui.</label>
 <input id="subjects" class="field" placeholder="Ex. Philosophie, Histoire…">
-
 <button class="primary" id="saveSubjects">Enregistrer</button>
-
 <div style="height:18px"></div>
-
 <h3>Petites tâches</h3>
-
 <div id="miniTasks" class="tasklist"></div>
-
 <div class="formrow">
-
 <input id="newTask" class="field" placeholder="Ajouter une tâche…" style="margin:0">
-
 <button class="primary" id="addTask">+</button>
-
 </div>
-
 </div>
-
 </section>
 
 <section id="weekView" class="card" hidden>
-
 <h3>Ma semaine</h3>
-
 <div class="week" id="weekGrid"></div>
-
-<p class="note">Le week-end reste libre : aucune tâche scolaire ou séance de sport planifiée.</p>
-
+<p class="note">Le week-end reste libre : aucune activité scolaire ou sportive planifiée.</p>
 </section>
 
 <section id="tasksView" class="card" hidden>
-
 <h3>Mes tâches personnelles</h3>
-
-<p class="note">Ajoute ici les choses à ne pas oublier. Elles sont enregistrées sur cet appareil.</p>
-
+<p class="note">Tes tâches sont enregistrées sur cet appareil.</p>
 <div id="allTasks" class="tasklist"></div>
-
 <div class="formrow">
-
 <input id="newTask2" class="field" placeholder="Nouvelle tâche…" style="margin:0">
-
 <button class="primary" id="addTask2">Ajouter</button>
-
 </div>
-
-<p class="note" id="storageNote"></p>
-
 </section>
 
+<section id="calendarView" class="card" hidden>
+<h3>Mon calendrier ♡</h3>
+<p class="note">Choisis une date pour afficher le programme correspondant.</p>
+<label for="calendarDate">Date à consulter</label>
+<input type="date" id="calendarDate" class="datefield">
+<button class="primary" id="openCalendarDate">Afficher cette journée</button>
+<div id="calendarSummary" class="note" style="margin-top:15px"></div>
+</section>
+
+<section id="homeworkView" class="card" hidden>
+<h3>Mes devoirs CNED</h3>
+<p class="note">Ajoute tes devoirs, leur matière et leur date limite.</p>
+<input id="homeworkTitle" class="field" placeholder="Nom du devoir">
+<input id="homeworkSubject" class="field" placeholder="Matière">
+<label for="homeworkDue" class="note">Date limite</label>
+<input id="homeworkDue" type="date" class="datefield">
+<button class="primary" id="addHomework">Ajouter le devoir</button>
+<h4>À faire et terminés</h4>
+<div id="homeworkList" class="homework-list"></div>
+</section>
+
+<section id="timerView" class="card" hidden>
+<h3>Minuteur de révision</h3>
+<p class="note">Une session de 45 minutes pour te concentrer sur une matière.</p>
+<div class="timer-display" id="timerDisplay">45:00</div>
+<div class="timer-buttons">
+<button class="primary" id="timerStart">Démarrer</button>
+<button id="timerPause">Pause</button>
+<button id="timerReset">Recommencer</button>
+</div>
+<p class="note" id="timerMessage" style="text-align:center;margin-top:14px">Prête à commencer ?</p>
+</section>
+
+<section id="statsView" class="card" hidden>
+<h3>Mes statistiques</h3>
+<p class="note">Un aperçu de tes tâches et de tes devoirs accomplis.</p>
+<div class="stat-grid">
+<div class="stat-box"><b id="statTasks">0</b><span>Tâches terminées</span></div>
+<div class="stat-box"><b id="statHomework">0</b><span>Devoirs terminés</span></div>
+<div class="stat-box"><b id="statBlocks">0</b><span>Blocs de planning cochés</span></div>
+<div class="stat-box"><b id="statTotalTasks">0</b><span>Tâches enregistrées</span></div>
+</div>
+</section>
+
+<section id="notesView" class="card" hidden>
+<h3>Mon bloc-notes</h3>
+<p class="note">Tes notes sont sauvegardées automatiquement sur cet appareil.</p>
+<label for="notesDate">Date des notes</label>
+<input type="date" id="notesDate" class="datefield">
+<textarea id="notesText" class="field" placeholder="Écris tes idées, tes rappels, tes notes de cours…"></textarea>
+<p class="note" id="notesStatus">Sauvegarde automatique activée ♡</p>
+</section>
+
+<section id="backupView" class="card" hidden>
+<h3>Mes sauvegardes</h3>
+<p class="note">Télécharge une copie de tes données pour pouvoir les conserver ou les réimporter plus tard.</p>
+<button class="primary" id="exportData">Télécharger ma sauvegarde</button>
+<h4>Restaurer une sauvegarde</h4>
+<p class="note">Sélectionne un fichier JSON précédemment téléchargé. La restauration remplacera les données actuelles de ce navigateur.</p>
+<input type="file" id="importFile" accept=".json,application/json" class="field">
+<button id="importData">Restaurer mes données</button>
+<p class="note" id="backupStatus"></p>
+</section>
 </main>
 
-<footer>Rose Planner · Version gratuite enregistrée localement dans ce navigateur. Les données ne se synchronisent pas automatiquement entre iPhone et ordinateur.</footer>
+<footer>Rose Planner · Tes données sont enregistrées dans le navigateur de cet appareil. Pense à télécharger une sauvegarde régulièrement.</footer>
 
 <script>
-
 const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-
 const base=[
-
 ['08:00','Réveil, petit-déjeuner et préparation','1 h 30 pour te préparer'],
-
 ['09:30–13:00','Musculation + trajets','3 h à 3 h 30 au total'],
-
 ['13:00–14:00','Déjeuner et pause',''],
-
 ['14:00–15:30','CNED · Bloc 1','Matière au choix'],
-
 ['15:30–15:45','Pause',''],
-
 ['15:45–17:00','CNED · Bloc 2','Matière au choix'],
-
 ['17:00–17:45','Temps libre / révisions','Révisions mardi, jeudi et vendredi'],
-
 ['17:45–18:00','Transition',''],
-
 ['18:00–22:00','Appel avec Tom',''],
-
 ['22:00–00:30','Séries, jeux vidéo et coucher','Selon tes envies']
-
 ];
-
 const revisionDays=[2,4,5];
 
-let selected=1;
-
 let data;
-
 try{
+data=JSON.parse(localStorage.getItem('rosePlannerData')||'{}');
+}catch(e){data={};}
+data.tasks=Array.isArray(data.tasks)?data.tasks:[];
+data.subjects=data.subjects||{};
+data.checks=data.checks||{};
+data.homework=Array.isArray(data.homework)?data.homework:[];
+data.notes=data.notes||{};
 
-data=JSON.parse(localStorage.getItem('rosePlannerData')||'{"tasks":[],"subjects":{},"checks":{}}');
+let selected= new Date().getDay();
+let selectedDate=localDateString(new Date());
+let timerSeconds=2700;
+let timerInterval=null;
+let timerRunning=false;
 
-if(!Array.isArray(data.tasks))data.tasks=[];
-
-if(!data.subjects)data.subjects={};
-
-if(!data.checks)data.checks={};
-
-}catch(e){
-
-data={tasks:[],subjects:{},checks:{}};
-
+function localDateString(d){
+const y=d.getFullYear();
+const m=String(d.getMonth()+1).padStart(2,'0');
+const day=String(d.getDate()).padStart(2,'0');
+return `${y}-${m}-${day}`;
 }
-
 function save(){
-
 localStorage.setItem('rosePlannerData',JSON.stringify(data));
-
 }
-
-function makeSchedule(d){
-
-if(d===0||d===6){
-
-return [['Week-end','Journée entièrement libre','Aucune activité planifiée']];
-
-}
-
-return base.map((x,i)=>{
-
-let a=[...x];
-
-if(i===6&&revisionDays.includes(d)){
-
-a[1]='Révisions · 45 min';
-
-a[2]='Matière de ton choix';
-
-}
-
-return a;
-
-});
-
-}
-
-function updateProgress(total){
-
-let completed=0;
-
-for(let i=0;i<total;i++){
-
-if(data.checks[selected+'-'+i])completed++;
-
-}
-
-let percent=total?Math.round(completed/total*100):0;
-
-document.getElementById('progressText').textContent=completed+' / '+total+' terminés';
-
-document.getElementById('progressBar').style.width=percent+'%';
-
-}
-
-function renderDay(){
-
-selected=Number(document.getElementById('daySelect').value);
-
-let arr=makeSchedule(selected);
-
-const savedSubjects=data.subjects[selected]||'';
-
-if(selected!==0&&selected!==6&&savedSubjects){
-
-arr.forEach((item,index)=>{
-
-if(index===3||index===5){
-
-item[2]='Matières : '+savedSubjects;
-
-}
-
-});
-
-}
-
-document.getElementById('timeline').innerHTML=arr.map((x,i)=>{
-
-let id=selected+'-'+i;
-
-let done=!!data.checks[id];
-
-return `<div class="item ${done?'done':''}">
-
-<span class="time">${x[0]}</span>
-
-<div>
-
-<div class="what">${x[1]}</div>
-
-<div class="desc">${escapeHtml(x[2]||'')}</div>
-
-</div>
-
-<input type="checkbox" aria-label="Marquer terminé" data-check="${id}" ${done?'checked':''}>
-
-</div>`;
-
-}).join('');
-
-document.querySelectorAll('[data-check]').forEach(el=>{
-
-el.addEventListener('change',()=>{
-
-data.checks[el.dataset.check]=el.checked;
-
-save();
-
-renderDay();
-
-});
-
-});
-
-updateProgress(arr.length);
-
-document.getElementById('subjects').value=data.subjects[selected]||'';
-
-renderMini();
-
-}
-
-function renderMini(){
-
-document.getElementById('miniTasks').innerHTML=data.tasks.filter(t=>t.day===selected).map(t=>
-
-`<div class="task">
-
-<input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}>
-
-<span>${escapeHtml(t.text)}</span>
-
-<button data-del="${t.id}">×</button>
-
-</div>`
-
-).join('')||'<p class="note">Aucune petite tâche pour le moment.</p>';
-
-document.querySelectorAll('[data-task]').forEach(e=>{
-
-e.onchange=()=>{
-
-let t=data.tasks.find(x=>x.id==e.dataset.task);
-
-if(t){
-
-t.done=e.checked;
-
-save();
-
-renderMini();
-
-renderAll();
-
-}
-
-};
-
-});
-
-document.querySelectorAll('[data-del]').forEach(e=>{
-
-e.onclick=()=>{
-
-data.tasks=data.tasks.filter(x=>x.id!=e.dataset.del);
-
-save();
-
-renderMini();
-
-renderAll();
-
-};
-
-});
-
-}
-
 function escapeHtml(s){
-
 return String(s).replace(/[&<>"']/g,c=>({
-
-'&':'&amp;',
-
-'<':'&lt;',
-
-'>':'&gt;',
-
-'"':'&quot;',
-
-"'":'&#39;'
-
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
-
 }
-
-function addTask(input){
-
-let v=input.value.trim();
-
-if(!v)return;
-
-data.tasks.push({
-
-id:Date.now(),
-
-text:v,
-
-day:selected,
-
-done:false
-
+function makeSchedule(d){
+if(d===0||d===6)return [['Week-end','Journée entièrement libre','Aucune activité planifiée']];
+return base.map((x,i)=>{
+let a=[...x];
+if(i===6&&revisionDays.includes(d)){
+a[1]='Révisions · 45 min';
+a[2]='Matière de ton choix';
+}
+return a;
 });
-
-input.value='';
-
-save();
-
+}
+function renderDay(){
+selected=Number(document.getElementById('daySelect').value);
+let arr=makeSchedule(selected);
+const savedSubjects=data.subjects[selected]||'';
+if(selected!==0&&selected!==6&&savedSubjects){
+arr.forEach((item,index)=>{
+if(index===3||index===5)item[2]='Matières : '+savedSubjects;
+});
+}
+document.getElementById('timeline').innerHTML=arr.map((x,i)=>{
+const id=selectedDate+'-'+i;
+const legacyId=selected+'-'+i;
+const done=data.checks[id]??data.checks[legacyId]??false;
+return `<div class="item ${done?'done':''}">
+<span class="time">${x[0]}</span>
+<div><div class="what">${x[1]}</div><div class="desc">${escapeHtml(x[2]||'')}</div></div>
+<input type="checkbox" aria-label="Marquer terminé" data-check="${id}" ${done?'checked':''}>
+</div>`;
+}).join('');
+document.querySelectorAll('[data-check]').forEach(el=>{
+el.onchange=()=>{
+data.checks[el.dataset.check]=el.checked;
+save();renderDay();renderStats();
+};
+});
+updateProgress(arr.length);
+document.getElementById('subjects').value=data.subjects[selected]||'';
 renderMini();
-
-renderAll();
-
+renderCalendarSummary();
 }
-
-function renderWeek(){
-
-document.getElementById('weekGrid').innerHTML=
-
-['Lundi','Mardi','Mercredi','Jeudi','Vendredi'].map((d,i)=>
-
-`<div class="weekday">
-
-<b>${d}</b>
-
-<span>09:30 · Musculation</span><br>
-
-<span>14:00 · CNED</span><br>
-
-${revisionDays.includes(i+1)?'<span>17:00 · Révisions</span>':''}
-
-</div>`
-
-).join('')+
-
-'<div class="weekday"><b>Samedi</b><span>Libre ♡</span></div>'+
-
-'<div class="weekday"><b>Dimanche</b><span>Libre ♡</span></div>';
-
+function updateProgress(total){
+let completed=0;
+for(let i=0;i<total;i++){
+const id=selectedDate+'-'+i;
+const legacy=selected+'-'+i;
+if(data.checks[id]??data.checks[legacy]??false)completed++;
 }
-
-function renderAll(){
-
-document.getElementById('allTasks').innerHTML=data.tasks.map(t=>
-
-`<div class="task">
-
-<input type="checkbox" data-all="${t.id}" ${t.done?'checked':''}>
-
-<span>${escapeHtml(t.text)} <small style="color:#8b6573">(${days[t.day]})</small></span>
-
-<button data-remove="${t.id}">Supprimer</button>
-
-</div>`
-
-).join('')||'<p class="note">Aucune tâche enregistrée.</p>';
-
-document.querySelectorAll('[data-all]').forEach(e=>{
-
+document.getElementById('progressText').textContent=completed+' / '+total+' terminés';
+document.getElementById('progressBar').style.width=(total?completed/total*100:0)+'%';
+}
+function renderMini(){
+const tasks=data.tasks.filter(t=>t.date===selectedDate||(!t.date&&t.day===selected));
+document.getElementById('miniTasks').innerHTML=tasks.map(t=>
+`<div class="task"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span><button data-del="${t.id}">×</button></div>`
+).join('')||'<p class="note">Aucune petite tâche pour le moment.</p>';
+document.querySelectorAll('[data-task]').forEach(e=>{
 e.onchange=()=>{
-
-let t=data.tasks.find(x=>x.id==e.dataset.all);
-
-if(t){
-
-t.done=e.checked;
-
-save();
-
-renderAll();
-
-renderMini();
-
-}
-
+let t=data.tasks.find(x=>x.id==e.dataset.task);
+if(t){t.done=e.checked;save();renderMini();renderAll();renderStats();}
 };
-
 });
-
-document.querySelectorAll('[data-remove]').forEach(e=>{
-
+document.querySelectorAll('[data-del]').forEach(e=>{
 e.onclick=()=>{
-
+data.tasks=data.tasks.filter(x=>x.id!=e.dataset.del);
+save();renderMini();renderAll();renderStats();
+};
+});
+}
+function addTask(input){
+const v=input.value.trim();
+if(!v)return;
+data.tasks.push({id:Date.now(),text:v,day:selected,date:selectedDate,done:false});
+input.value='';save();renderMini();renderAll();renderStats();
+}
+function renderAll(){
+document.getElementById('allTasks').innerHTML=data.tasks.map(t=>
+`<div class="task"><input type="checkbox" data-all="${t.id}" ${t.done?'checked':''}><span>${escapeHtml(t.text)} <small style="color:#8b6573">(${t.date||days[t.day]||''})</small></span><button data-remove="${t.id}">Supprimer</button></div>`
+).join('')||'<p class="note">Aucune tâche enregistrée.</p>';
+document.querySelectorAll('[data-all]').forEach(e=>{
+e.onchange=()=>{
+let t=data.tasks.find(x=>x.id==e.dataset.all);
+if(t){t.done=e.checked;save();renderAll();renderMini();renderStats();}
+};
+});
+document.querySelectorAll('[data-remove]').forEach(e=>{
+e.onclick=()=>{
 data.tasks=data.tasks.filter(x=>x.id!=e.dataset.remove);
-
-save();
-
-renderAll();
-
-renderMini();
-
+save();renderAll();renderMini();renderStats();
 };
-
 });
-
 }
-
+function renderWeek(){
+document.getElementById('weekGrid').innerHTML=
+['Lundi','Mardi','Mercredi','Jeudi','Vendredi'].map((d,i)=>
+`<div class="weekday"><b>${d}</b><span>09:30 · Musculation</span><br><span>14:00 · CNED</span><br>${revisionDays.includes(i+1)?'<span>17:00 · Révisions</span>':''}</div>`
+).join('')+
+'<div class="weekday"><b>Samedi</b><span>Libre ♡</span></div>'+
+'<div class="weekday"><b>Dimanche</b><span>Libre ♡</span></div>';
+}
 function showView(view){
-
-document.getElementById('dayView').hidden=view!=='day';
-
-document.getElementById('weekView').hidden=view!=='week';
-
-document.getElementById('tasksView').hidden=view!=='tasks';
-
-document.querySelectorAll('.tab').forEach(button=>{
-
-button.classList.toggle('active',button.dataset.view===view);
-
+const views=['day','week','tasks','calendar','homework','timer','stats','notes','backup'];
+views.forEach(v=>{
+document.getElementById(v+'View').hidden=v!==view;
 });
+document.querySelectorAll('.tab').forEach(b=>{
+b.classList.toggle('active',b.dataset.view===view);
+});
+if(view==='stats')renderStats();
+if(view==='homework')renderHomework();
+if(view==='notes')loadNotes();
+}
+document.querySelectorAll('.tab').forEach(b=>{
+b.onclick=()=>showView(b.dataset.view);
+});
+document.getElementById('daySelect').onchange=()=>{
+selected=Number(document.getElementById('daySelect').value);
+renderDay();
+};
+document.getElementById('saveSubjects').onclick=()=>{
+data.subjects[selected]=document.getElementById('subjects').value.trim();
+save();renderDay();alert('Matières enregistrées ♡');
+};
+document.getElementById('addTask').onclick=()=>addTask(document.getElementById('newTask'));
+document.getElementById('addTask2').onclick=()=>addTask(document.getElementById('newTask2'));
+document.getElementById('newTask').onkeydown=e=>{if(e.key==='Enter')addTask(e.target);};
+document.getElementById('newTask2').onkeydown=e=>{if(e.key==='Enter')addTask(e.target);};
 
+/* Calendrier */
+document.getElementById('calendarDate').value=selectedDate;
+document.getElementById('openCalendarDate').onclick=()=>{
+const value=document.getElementById('calendarDate').value;
+if(!value)return;
+selectedDate=value;
+const date=new Date(value+'T12:00:00');
+selected=date.getDay();
+document.getElementById('daySelect').value=String(selected);
+renderDay();
+showView('day');
+};
+function renderCalendarSummary(){
+const date=new Date(selectedDate+'T12:00:00');
+const taskCount=data.tasks.filter(t=>t.date===selectedDate).length;
+document.getElementById('calendarSummary').textContent=
+date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+
+' · '+taskCount+' tâche(s) personnelle(s) enregistrée(s).';
 }
 
-document.querySelectorAll('.tab').forEach(button=>{
-
-button.addEventListener('click',()=>{
-
-showView(button.dataset.view);
-
+/* Devoirs CNED */
+function renderHomework(){
+document.getElementById('homeworkList').innerHTML=data.homework.map(h=>
+`<div class="homework">
+<input type="checkbox" data-homework="${h.id}" ${h.done?'checked':''}>
+<span><b>${escapeHtml(h.title)}</b><br><small>${escapeHtml(h.subject||'Sans matière')} · Échéance : ${h.due?escapeHtml(h.due):'Non définie'}</small></span>
+<button data-homework-delete="${h.id}">×</button>
+</div>`
+).join('')||'<p class="note">Aucun devoir enregistré pour le moment.</p>';
+document.querySelectorAll('[data-homework]').forEach(e=>{
+e.onchange=()=>{
+const h=data.homework.find(x=>x.id==e.dataset.homework);
+if(h){h.done=e.checked;save();renderHomework();renderStats();}
+};
 });
-
+document.querySelectorAll('[data-homework-delete]').forEach(e=>{
+e.onclick=()=>{
+data.homework=data.homework.filter(x=>x.id!=e.dataset.homework);
+save();renderHomework();renderStats();
+};
 });
+}
+document.getElementById('addHomework').onclick=()=>{
+const title=document.getElementById('homeworkTitle').value.trim();
+const subject=document.getElementById('homeworkSubject').value.trim();
+const due=document.getElementById('homeworkDue').value;
+if(!title){alert('Écris le nom de ton devoir.');return;}
+data.homework.push({id:Date.now(),title,subject,due,done:false});
+document.getElementById('homeworkTitle').value='';
+document.getElementById('homeworkSubject').value='';
+document.getElementById('homeworkDue').value='';
+save();renderHomework();renderStats();
+};
 
-document.getElementById('daySelect').onchange=renderDay;
+/* Minuteur */
+function displayTimer(){
+const m=Math.floor(timerSeconds/60);
+const s=timerSeconds%60;
+document.getElementById('timerDisplay').textContent=
+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function stopTimer(){
+if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+timerRunning=false;
+}
+document.getElementById('timerStart').onclick=()=>{
+if(timerRunning)return;
+if(timerSeconds<=0)timerSeconds=2700;
+timerRunning=true;
+document.getElementById('timerMessage').textContent='Concentration en cours… ♡';
+timerInterval=setInterval(()=>{
+timerSeconds--;
+displayTimer();
+if(timerSeconds<=0){
+stopTimer();
+document.getElementById('timerMessage').textContent='Bravo ! Ta session de révision est terminée. ♡';
+}
+},1000);
+};
+document.getElementById('timerPause').onclick=()=>{
+stopTimer();
+document.getElementById('timerMessage').textContent='Minuteur en pause.';
+};
+document.getElementById('timerReset').onclick=()=>{
+stopTimer();timerSeconds=2700;displayTimer();
+document.getElementById('timerMessage').textContent='Prête à commencer ?';
+};
 
-document.getElementById('saveSubjects').onclick=()=>{
+/* Statistiques */
+function renderStats(){
+const completedTasks=data.tasks.filter(t=>t.done).length;
+const completedHomework=data.homework.filter(h=>h.done).length;
+const completedBlocks=Object.values(data.checks).filter(Boolean).length;
+document.getElementById('statTasks').textContent=completedTasks;
+document.getElementById('statHomework').textContent=completedHomework;
+document.getElementById('statBlocks').textContent=completedBlocks;
+document.getElementById('statTotalTasks').textContent=data.tasks.length;
+}
 
-data.subjects[selected]=document.getElementById('subjects').value.trim();
-
+/* Bloc-notes */
+document.getElementById('notesDate').value=selectedDate;
+function loadNotes(){
+const d=document.getElementById('notesDate').value||selectedDate;
+document.getElementById('notesText').value=data.notes[d]||'';
+}
+document.getElementById('notesDate').onchange=loadNotes;
+document.getElementById('notesText').oninput=()=>{
+const d=document.getElementById('notesDate').value||selectedDate;
+data.notes[d]=document.getElementById('notesText').value;
 save();
-
-renderDay();
-
-alert('Matières enregistrées ♡');
-
+document.getElementById('notesStatus').textContent='Notes enregistrées automatiquement ♡';
 };
 
-document.getElementById('addTask').onclick=()=>{
-
-addTask(document.getElementById('newTask'));
-
+/* Sauvegarde et restauration */
+document.getElementById('exportData').onclick=()=>{
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='rose-planner-sauvegarde.json';
+a.click();
+URL.revokeObjectURL(url);
+document.getElementById('backupStatus').textContent='Sauvegarde téléchargée ♡';
+};
+document.getElementById('importData').onclick=()=>{
+const file=document.getElementById('importFile').files[0];
+if(!file){alert('Choisis d’abord un fichier de sauvegarde.');return;}
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const imported=JSON.parse(reader.result);
+if(!imported||typeof imported!=='object'||!Array.isArray(imported.tasks)){
+throw new Error('Fichier invalide');
+}
+if(!confirm('La restauration remplacera les données actuelles. Continuer ?'))return;
+data={
+...imported,
+tasks:Array.isArray(imported.tasks)?imported.tasks:[],
+subjects:imported.subjects||{},
+checks:imported.checks||{},
+homework:Array.isArray(imported.homework)?imported.homework:[],
+notes:imported.notes||{}
+};
+save();
+renderDay();renderAll();renderHomework();renderStats();
+document.getElementById('backupStatus').textContent='Sauvegarde restaurée ♡';
+}catch(e){
+document.getElementById('backupStatus').textContent='Impossible de lire ce fichier de sauvegarde.';
+}
+};
+reader.readAsText(file);
 };
 
-document.getElementById('addTask2').onclick=()=>{
-
-addTask(document.getElementById('newTask2'));
-
-};
-
-document.getElementById('newTask').onkeydown=e=>{
-
-if(e.key==='Enter')addTask(e.target);
-
-};
-
-document.getElementById('newTask2').onkeydown=e=>{
-
-if(e.key==='Enter')addTask(e.target);
-
-};
-
-let now=new Date();
-
+/* Initialisation */
+const now=new Date();
 document.getElementById('todayLabel').textContent=
-
-now.toLocaleDateString('fr-FR',{
-
-weekday:'long',
-
-day:'numeric',
-
-month:'long'
-
-});
-
+now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 document.getElementById('daySelect').value=String(now.getDay());
-
-selected=now.getDay();
-
+document.getElementById('calendarDate').value=selectedDate;
+document.getElementById('notesDate').value=selectedDate;
 renderDay();
-
 renderWeek();
-
 renderAll();
-
+renderHomework();
+renderStats();
+displayTimer();
 showView('day');
 
 if('serviceWorker' in navigator){
-
 window.addEventListener('load',()=>{
-
 navigator.serviceWorker.register('./sw.js').catch(()=>{});
-
 });
-
 }
-
 </script>
-
 </body>
-
 </html>
